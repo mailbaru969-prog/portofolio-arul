@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="awGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#awGrad)"/>
+  <rect x="44" y="44" width="712" height="512" rx="20" fill="none" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="400" cy="210" r="68" fill="#fbbf24" fill-opacity="0.15" stroke="#fbbf24" stroke-width="3"/>
+  <polygon points="400,162 414,196 450,198 422,220 431,255 400,235 369,255 378,220 350,198 386,196" fill="#fbbf24"/>
+  <text x="400" y="340" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="28" font-weight="bold">AWARD &amp; ACHIEVEMENT</text>
+  <text x="400" y="382" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="16">Juara / Finalis Kompetisi Placeholder</text>
+  <text x="400" y="510" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="13" letter-spacing="1.5">GANTI DENGAN FOTO PENGHARGAAN ANDA</text>
+</svg>

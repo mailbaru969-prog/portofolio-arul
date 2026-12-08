@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f8fafc"/>
+  <rect x="36" y="36" width="728" height="528" rx="18" fill="#ffffff" stroke="#2c67ed" stroke-width="3" stroke-opacity="0.35"/>
+  <rect x="52" y="52" width="696" height="496" rx="12" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <circle cx="400" cy="155" r="46" fill="#eff6ff" stroke="#2c67ed" stroke-width="3"/>
+  <path d="M384,155 L396,167 L418,143" fill="none" stroke="#2c67ed" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="250" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="28" font-weight="bold">CERTIFICATE OF COMPLETION</text>
+  <rect x="230" y="285" width="340" height="14" rx="7" fill="#cbd5e1"/>
+  <rect x="275" y="316" width="250" height="12" rx="6" fill="#e2e8f0"/>
+  <text x="400" y="395" text-anchor="middle" fill="#2c67ed" font-family="sans-serif" font-size="22" font-weight="bold">NAMA LENGKAP ANDA</text>
+  <line x1="160" y1="470" x2="320" y2="470" stroke="#94a3b8" stroke-width="2"/>
+  <line x1="480" y1="470" x2="640" y2="470" stroke="#94a3b8" stroke-width="2"/>
+  <text x="400" y="530" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-size="13" letter-spacing="1.5">GANTI DENGAN GAMBAR SERTIFIKAT ANDA</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1906" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="distantRange" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" stop-opacity="0.78"/>
+      <stop offset="55%" stop-color="#0f2152" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#071029"/>
+    </linearGradient>
+    <linearGradient id="midRangeLeft" x1="20%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="#172e6e"/>
+      <stop offset="50%" stop-color="#0b1739"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="mainPeakShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#10204d"/>
+      <stop offset="55%" stop-color="#070f26"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="moonlitFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.42"/>
+      <stop offset="45%" stop-color="#3b82f6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0b1739" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="valleyFog" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#1e3a8a" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Far Horizon Atmospheric Peaks -->
+  <path d="M0,1040 L95,975 L205,998 L335,890 L435,925 L560,810 L665,865 L785,775 L885,825 L1005,720 L1125,815 L1245,755 L1375,850 L1495,785 L1630,875 L1765,815 L1890,905 L2000,865 L2000,1906 L0,1906 Z" fill="url(#distantRange)"/>
+
+  <!-- Soft Mist Between Far & Main Range -->
+  <rect x="0" y="830" width="2000" height="290" fill="url(#valleyFog)"/>
+
+  <!-- Main Dramatic Alpine Range -->
+  <path d="M0,1150 L115,1075 L220,1095 L360,965 L470,1015 L615,875 L730,930 L875,755 L955,695 L1005,650 L1068,708 L1155,795 L1265,880 L1395,790 L1520,885 L1665,825 L1795,935 L1910,895 L2000,965 L2000,1906 L0,1906 Z" fill="url(#mainPeakShadow)"/>
+
+  <!-- Moonlit Snow/Rock Ridges on Central & Side Peaks -->
+  <path d="M1005,650 L1068,708 L1155,795 L1115,822 L1060,775 L1035,855 L998,795 L985,910 L965,815 L1005,650 Z" fill="url(#moonlitFacet)"/>
+  <path d="M615,875 L730,930 L685,965 L645,935 L622,1005 L598,942 Z" fill="url(#moonlitFacet)" opacity="0.75"/>
+  <path d="M1395,790 L1520,885 L1468,908 L1428,872 L1405,945 L1382,868 Z" fill="url(#moonlitFacet)" opacity="0.8"/>
+  <path d="M360,965 L470,1015 L425,1040 L382,1012 L355,1055 Z" fill="url(#moonlitFacet)" opacity="0.55"/>
+
+  <!-- Lower Foothill Ridges & Valley Mist -->
+  <ellipse cx="1000" cy="1165" rx="1150" ry="145" fill="url(#valleyFog)"/>
+  <path d="M0,1245 Q240,1155 495,1215 Q760,1125 1030,1195 Q1310,1115 1595,1190 Q1810,1145 2000,1215 L2000,1906 L0,1906 Z" fill="url(#midRangeLeft)" opacity="0.88"/>
+  <path d="M0,1340 Q380,1260 760,1320 Q1140,1250 1520,1315 Q1780,1285 2000,1335 L2000,1906 L0,1906 Z" fill="#030712"/>
+</svg>

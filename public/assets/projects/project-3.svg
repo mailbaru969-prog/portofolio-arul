@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="p3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="100%" stop-color="#0f3d56"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p3)"/>
+  <path d="M80,360 L210,280 L330,310 L470,185 L590,220 L720,110" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80,360 L210,280 L330,310 L470,185 L590,220 L720,110 L720,400 L80,400 Z" fill="#38bdf8" fill-opacity="0.12"/>
+  <circle cx="470" cy="185" r="9" fill="#ffffff" stroke="#2c67ed" stroke-width="4"/>
+  <circle cx="720" cy="110" r="9" fill="#ffffff" stroke="#2c67ed" stroke-width="4"/>
+  <text x="400" y="476" text-anchor="middle" fill="#cbd5e1" font-family="sans-serif" font-size="14" letter-spacing="1.5">PROJECT THUMBNAIL PLACEHOLDER 03</text>
+</svg>

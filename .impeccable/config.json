@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-08T02:41:53.289Z",
+        "reason": "Faithful replica of reference site grad-vi heading style requested by user"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/components/FloatingNavbar.tsx"
+        ],
+        "createdAt": "2026-12-08T02:41:53.442Z",
+        "reason": "False positive: CSS smile arc on floating navbar ghost mascot matching reference site"
+      }
+    ]
+  }
+}

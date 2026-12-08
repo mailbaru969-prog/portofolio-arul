@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#2c67ed" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#1e3a8a" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accentRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#2c67ed"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bgGlow)"/>
+  <!-- Decorative subtle rings -->
+  <circle cx="300" cy="300" r="210" fill="none" stroke="url(#accentRing)" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 10"/>
+  <circle cx="300" cy="300" r="165" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1"/>
+  <!-- Stylized Portrait Bust Placeholder -->
+  <circle cx="300" cy="225" r="74" fill="url(#bodyGrad)" stroke="#60a5fa" stroke-opacity="0.4" stroke-width="2"/>
+  <path d="M135,540 C145,405 205,340 300,340 C395,340 455,405 465,540 Z" fill="url(#bodyGrad)" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Minimalist collar accent -->
+  <path d="M252,346 L300,405 L348,346" fill="none" stroke="#2c67ed" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="568" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="14" letter-spacing="2">GANTI DENGAN FOTO PROFIL ANDA</text>
+</svg>

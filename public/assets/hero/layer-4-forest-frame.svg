@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2001 1334" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="vignetteMask" cx="50%" cy="44%" r="58%">
+      <stop offset="62%" stop-color="#02050e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#02050e" stop-opacity="0.65"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ambient Edge Vignette -->
+  <rect width="2001" height="1334" fill="url(#vignetteMask)"/>
+
+  <!-- Mid-Depth Pine & Forest Silhouettes (slightly lighter dark blue-black for depth) -->
+  <g fill="#050b1c" opacity="0.92">
+    <!-- Left Mid Pines -->
+    <path d="M0,1334 L0,430 L125,350 L75,355 L175,260 L120,268 L215,175 L265,275 L220,270 L305,375 L250,372 L345,495 L285,492 L390,645 L325,642 L425,810 L355,815 L455,1010 L395,1015 L495,1334 Z"/>
+    <!-- Right Mid Pines -->
+    <path d="M2001,1334 L2001,430 L1876,350 L1926,355 L1826,260 L1881,268 L1786,175 L1736,275 L1781,270 L1696,375 L1751,372 L1656,495 L1716,492 L1611,645 L1676,642 L1576,810 L1646,815 L1546,1010 L1606,1015 L1506,1334 Z"/>
+  </g>
+
+  <!-- Foreground Deep Forest Frame (zooms past viewer when scrolling) -->
+  <g fill="#02040a">
+    <!-- Left Foreground Tree Trunk & Layered Pine Branches -->
+    <path d="M0,0 L340,0 C290,45 245,88 195,115 L275,155 C215,190 175,215 140,232 L245,295 C190,330 155,348 125,360 L235,445 C180,478 140,496 112,506 L225,605 C172,638 135,655 105,665 L230,785 C178,818 140,835 110,845 L255,985 C200,1015 162,1030 130,1040 L320,1220 L395,1334 L0,1334 Z"/>
+
+    <!-- Right Foreground Tree Trunk & Layered Pine Branches -->
+    <path d="M2001,0 L1661,0 C1711,45 1756,88 1806,115 L1726,155 C1786,190 1826,215 1861,232 L1756,295 C1811,330 1846,348 1876,360 L1766,445 C1821,478 1861,496 1889,506 L1776,605 C1829,638 1866,655 1896,665 L1771,785 C1823,818 1861,835 1891,845 L1746,985 C1801,1015 1839,1030 1871,1040 L1681,1220 L1606,1334 L2001,1334 Z"/>
+
+    <!-- Top Overhanging Canopy Arch & Leaf Clusters -->
+    <path d="M0,0 L2001,0 L2001,155 C1880,195 1775,165 1690,115 C1615,168 1510,158 1435,98 C1360,138 1275,125 1210,75 C1145,108 1070,95 1000,52 C930,95 855,108 790,75 C725,125 640,138 565,98 C490,158 385,168 310,115 C225,165 120,195 0,155 Z"/>
+
+    <!-- Bottom Undergrowth & Fern Silhouettes -->
+    <path d="M0,1334 L0,1125 C140,1145 265,1195 390,1255 C495,1295 605,1320 725,1334 Z"/>
+    <path d="M2001,1334 L2001,1125 C1861,1145 1736,1195 1611,1255 C1506,1295 1396,1320 1276,1334 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="heroGlow" cx="50%" cy="42%" r="52%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#2c67ed" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="55%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#heroGlow)"/>
+  <!-- Stylized Alter-Ego / Hero Suit Reveal Layer (seperti PhotoSpiderman.webp pada referensi) -->
+  <circle cx="300" cy="225" r="74" fill="url(#suitGrad)" stroke="#f87171" stroke-width="2.5"/>
+  <!-- Expressive Hero Mask Eyes -->
+  <path d="M262,216 Q278,200 292,224 Q274,230 262,216 Z" fill="#ffffff" stroke="#09090b" stroke-width="4"/>
+  <path d="M338,216 Q322,200 308,224 Q326,230 338,216 Z" fill="#ffffff" stroke="#09090b" stroke-width="4"/>
+  <!-- Shoulders & Suit Web Pattern -->
+  <path d="M135,540 C145,405 205,340 300,340 C395,340 455,405 465,540 Z" fill="url(#suitGrad)" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="2.5"/>
+  <path d="M300,340 L300,540 M230,365 L300,450 L370,365 M185,425 L300,490 L415,425" fill="none" stroke="#09090b" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="300" y="568" text-anchor="middle" fill="#fca5a5" font-family="Verdana, sans-serif" font-size="13" font-weight="bold" letter-spacing="1.5">ALTER-EGO REVEAL LAYER</text>
+</svg>

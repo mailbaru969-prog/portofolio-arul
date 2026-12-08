@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1906" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="cliffGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c1736"/>
+      <stop offset="28%" stop-color="#060c1d"/>
+      <stop offset="70%" stop-color="#030712"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="ridgeRim" x1="15%" y1="0%" x2="85%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#93c5fd" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.75"/>
+      <stop offset="65%" stop-color="#93c5fd" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="charBacklight" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#2c67ed" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle Moonlight Backlight Behind Character -->
+  <ellipse cx="1000" cy="1030" rx="180" ry="220" fill="url(#charBacklight)"/>
+
+  <!-- Foreground Rocky Promontory & Grassy Slope -->
+  <path d="M0,1365 C190,1315 365,1340 545,1275 C705,1218 835,1155 1000,1148 C1165,1155 1295,1218 1455,1275 C1635,1340 1810,1315 2000,1365 L2000,1906 L0,1906 Z" fill="url(#cliffGrad)"/>
+
+  <!-- Moonlit Rim Edge Along Ridge Crest -->
+  <path d="M510,1286 C690,1222 835,1155 1000,1148 C1165,1155 1310,1222 1490,1286" fill="none" stroke="url(#ridgeRim)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Subtle Foreground Grass Tuft Silhouettes on Ridge -->
+  <g stroke="#1e3a8a" stroke-width="2.2" stroke-linecap="round" opacity="0.55">
+    <path d="M780,1190 L774,1172 M786,1188 L788,1169 M793,1187 L799,1173"/>
+    <path d="M865,1166 L860,1148 M872,1165 L874,1144 M879,1164 L886,1149"/>
+    <path d="M1125,1165 L1120,1146 M1132,1166 L1136,1148 M1139,1168 L1147,1153"/>
+    <path d="M1215,1188 L1211,1171 M1222,1190 L1227,1172"/>
+  </g>
+
+  <!-- Cinematic Traveler / Developer Silhouette Standing on Peak (Center) -->
+  <g transform="translate(1000, 955)">
+    <!-- Hair & Head Silhouette with Rim Highlight -->
+    <path d="M-22,-42 C-24,-62 -10,-74 4,-72 C19,-70 26,-57 23,-40 C22,-31 17,-23 12,-19 L-12,-19 C-18,-24 -21,-32 -22,-42 Z" fill="#050914" stroke="#bae6fd" stroke-opacity="0.65" stroke-width="1.8"/>
+    <!-- Hoodie Collar -->
+    <path d="M-24,-14 Q0,-4 25,-14 L32,-2 Q0,8 -30,-2 Z" fill="#070e22" stroke="#93c5fd" stroke-opacity="0.5" stroke-width="1.5"/>
+    <!-- Jacket Torso & Wind-Swept Coat Hem -->
+    <path d="M-30,-4 C-46,8 -54,32 -56,66 L-64,118 C-34,126 -10,129 18,127 L68,121 C62,84 56,52 52,24 C49,4 40,-4 28,-5 Z" fill="#050914" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="1.8"/>
+    <!-- Jacket Fold Details -->
+    <path d="M-12,6 L-18,98 M16,8 L24,96" stroke="#3b82f6" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Legs Standing Firmly on Ridge -->
+    <path d="M-36,118 L-44,198 L-15,198 L-6,125 L8,125 L20,198 L48,198 L36,118 Z" fill="#040711"/>
+    <!-- Boots Rim -->
+    <path d="M-46,198 L-13,198 M18,198 L51,198" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,26 +1,537 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-display: "Verdana", Geneva, Tahoma, sans-serif;
+  --font-body: "Verdana", Geneva, Tahoma, sans-serif;
+  --col-bg: #050510;
+  --col-bg2: #07071a;
+  --col-blue: #2c67ed;
+  --col-blue-light: #3c84f6;
+  --col-teal: #10b981;
+  --col-pink: #ec4899;
+  --col-white: #f0f0ff;
+  --col-muted: #c0c0dc;
+  --col-border: rgba(255, 255, 255, 0.08);
+  --gp-paper: #030712;
+  --gp-ink: #ffffff;
+  --gp-field: #fafafa;
+  --gp-foreground: #09090b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #030712;
+  --color-foreground: #ffffff;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: #030712;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #030712;
+  color: #ffffff;
+  font-family: var(--font-body);
+  width: 100%;
+  min-height: 100%;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lenis smooth scroll base */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Exact typography & surface utilities from reference */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 5vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--col-white);
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+}
+
+.grad-vi,
+.grad-vt {
+  color: var(--col-blue);
+}
+
+/* GPU-efficient soft elevation shadows (menghindari overdraw blur 187px saat scroll) */
+.soft-tabbar-shadow {
+  box-shadow:
+    0 14px 28px -6px rgba(15, 23, 42, 0.09),
+    0 2px 8px -1px rgba(15, 23, 42, 0.05);
+}
+
+.soft-card-shadow {
+  box-shadow:
+    0 18px 36px -10px rgba(15, 23, 42, 0.1),
+    0 4px 14px -2px rgba(15, 23, 42, 0.05);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.soft-card-shadow:hover {
+  box-shadow:
+    0 22px 42px -10px rgba(15, 23, 42, 0.13),
+    0 6px 16px -2px rgba(15, 23, 42, 0.06);
+}
+
+/* Custom scrollbar for Guestbook comments */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(44, 103, 237, 0.45) rgba(15, 23, 42, 0.04);
+}
+.custom-scrollbar::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.04);
+  border-radius: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(44, 103, 237, 0.45);
+  border-radius: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(44, 103, 237, 0.7);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes spiderman-hint-once {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.92;
+  }
+  65% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   VERBATIM 3D GLASS FOLDER (.gf-*) STYLES FROM REFERENCE
+   ========================================================================== */
+.gf-root {
+  --gf-px: 0;
+  --gf-py: 0;
+  --gf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gf-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --gf-hinge: 0deg;
+  --gf-lift: 42px;
+  --gf-spread: 0px;
+  --gf-fan: 0deg;
+  --gf-stack: 15px;
+  --gf-ink: #141416;
+  --gf-ink-soft: rgba(20, 20, 22, 0.55);
+  position: relative;
+  display: inline-block;
+  flex: none;
+  vertical-align: top;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "SF Pro Text",
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+}
+.gf-root[data-tone="dark"] {
+  --gf-ink: #f5f5f7;
+  --gf-ink-soft: rgba(245, 245, 247, 0.58);
+}
+.gf-root:hover,
+.gf-root:focus-within {
+  --gf-hinge: -11deg;
+  --gf-lift: -34px;
+  --gf-spread: 8px;
+  --gf-fan: 1.4deg;
+  --gf-stack: 10px;
+}
+.gf-root[data-open="true"] {
+  --gf-hinge: -24deg;
+  --gf-lift: -96px;
+  --gf-spread: 40px;
+  --gf-fan: 5deg;
+  --gf-stack: 30px;
+}
+.gf-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 272px;
+  transform-origin: 0 0;
+}
+.gf-tilt {
+  position: absolute;
+  inset: 0;
+  transform: none;
+  transition: transform 0.18s linear;
+}
+.gf-root:hover .gf-tilt {
+  transform: perspective(1400px) rotateX(calc(var(--gf-py) * -3deg))
+    rotateY(calc(var(--gf-px) * 4deg));
+}
+.gf-shadow {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: -18px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 18, 24, 0.36) 0%,
+    rgba(16, 18, 24, 0) 72%
+  );
+  transform: translateX(calc(var(--gf-px) * -6px));
+  transition: opacity 0.9s var(--gf-ease);
+  pointer-events: none;
+}
+.gf-root[data-tone="dark"] .gf-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.68) 0%,
+    rgba(0, 0, 0, 0) 72%
+  );
+}
+.gf-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f3f3f4 0%, #e3e3e6 100%);
+}
+.gf-root[data-tone="dark"] .gf-back {
+  background: linear-gradient(
+    180deg,
+    rgba(36, 39, 48, 0.92) 0%,
+    rgba(15, 17, 23, 0.96) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 18px rgba(0, 0, 0, 0.5);
+}
+.gf-back-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0) 24%
+    ),
+    radial-gradient(
+      120% 80% at 80% 0%,
+      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0) 60%
+    );
+}
+.gf-rim {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+}
+.gf-back-rim {
+  width: 340px;
+  height: 272px;
+}
+.gf-back-rim path {
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 1;
+}
+.gf-root[data-tone="dark"] .gf-back-rim path {
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1.5;
+}
+.gf-files {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  clip-path: inset(-130px -36px 10px -36px);
+}
+.gf-sheet {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  left: 34px;
+  top: 96px;
+  width: 272px;
+  height: 184px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  background: linear-gradient(180deg, #2c2c30 0%, #1c1c1f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08),
+    0 12px 28px -8px rgba(0, 0, 0, 0.7);
+  transform-origin: 50% 100%;
+  transform: translate(
+      calc(var(--gf-jx, 0px) + var(--gf-slot, 0) * var(--gf-spread)),
+      calc(var(--gf-lift) + var(--gf-depth, 0) * var(--gf-stack) * -1)
+    )
+    rotate(calc(var(--gf-jr, 0deg) + var(--gf-slot, 0) * var(--gf-fan)));
+  transition:
+    transform 0.75s var(--gf-spring) calc(var(--gf-depth, 0) * 40ms),
+    box-shadow 0.4s var(--gf-ease),
+    translate 0.9s var(--gf-ease),
+    opacity 0.9s var(--gf-ease);
+}
+.gf-root[data-open="true"] .gf-sheet:hover {
+  transform: translate(
+      calc(var(--gf-jx, 0px) + var(--gf-slot, 0) * var(--gf-spread)),
+      calc(var(--gf-lift) + var(--gf-depth, 0) * var(--gf-stack) * -1 - 18px)
+    )
+    rotate(calc(var(--gf-slot, 0) * var(--gf-fan) * 0.6));
+  transition-delay: 0s;
+}
+.gf-sheet-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 272px;
+  height: 184px;
+  max-width: none;
+  object-fit: cover;
+}
+.gf-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+.gf-sheet-head {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 11px;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  white-space: nowrap;
+}
+.gf-sheet-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+.gf-front {
+  position: absolute;
+  left: 0;
+  top: 74px;
+  width: 340px;
+  height: 198px;
+  z-index: 10;
+  transform-origin: 50% 100%;
+  transform: none;
+  transition:
+    transform 0.8s var(--gf-spring),
+    translate 1s var(--gf-ease),
+    opacity 1s var(--gf-ease);
+}
+.gf-root:hover .gf-front,
+.gf-root:focus-within .gf-front,
+.gf-root[data-open="true"] .gf-front {
+  transform: perspective(760px) rotateX(var(--gf-hinge));
+}
+.gf-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(36, 40, 50, 0.86) 0%,
+    rgba(19, 21, 28, 0.94) 48%,
+    rgba(10, 11, 15, 0.99) 100%
+  );
+}
+.gf-spec {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    260px 200px at calc(50% + var(--gf-px) * 46%) calc(30% + var(--gf-py) * 40%),
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0) 70%
+  );
+  pointer-events: none;
+}
+.gf-front-rim {
+  width: 340px;
+  height: 198px;
+  opacity: 0.55;
+}
+.gf-front-rim path {
+  stroke-width: 2.4;
+}
+.gf-hit {
+  all: unset;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+}
+.gf-label {
+  position: absolute;
+  left: 28px;
+  bottom: 28px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 200px;
+  pointer-events: none;
+}
+.gf-meta {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.gf-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.gf-key {
+  all: unset;
+  box-sizing: border-box;
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  z-index: 12;
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #f5f5f7;
+  background: linear-gradient(
+    180deg,
+    rgba(46, 46, 52, 0.92) 0%,
+    rgba(28, 28, 32, 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 10px 18px -8px rgba(0, 0, 0, 0.6);
+  transition:
+    transform 0.35s var(--gf-spring),
+    box-shadow 0.35s var(--gf-ease);
+}
+.gf-key:hover {
+  transform: translateY(-2px);
+}
+.gf-key:active {
+  transform: translateY(0) scale(0.93);
+}
+.gf-glyph {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  width: 30px;
+  height: 12px;
+  stroke-width: 1.7;
+}
+.gf-menu {
+  position: absolute;
+  right: 22px;
+  bottom: 90px;
+  z-index: 20;
+  min-width: 176px;
+  padding: 6px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(28, 28, 32, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 0.5px rgba(255, 255, 255, 0.1),
+    0 24px 48px -16px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+}
+.gf-menu-item {
+  all: unset;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #f4f4f5;
+  cursor: pointer;
+}
+.gf-menu-item:hover {
+  background: rgba(255, 255, 255, 0.09);
 }

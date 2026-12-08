@@ -164,7 +164,7 @@ export default function FloatingNavbar() {
                       damping: 24,
                       mass: 0.65,
                     }}
-                    className="absolute -top-9 sm:-top-11 md:-top-12 left-1/2 -translate-x-1/2 pointer-events-none"
+                    className="absolute -top-11 sm:-top-12 left-1/2 -translate-x-1/2 pointer-events-none"
                     style={{
                       filter:
                         "drop-shadow(rgba(15, 23, 42, 0.18) 0px 3px 6px)",

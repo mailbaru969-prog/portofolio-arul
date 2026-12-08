@@ -130,7 +130,7 @@ export const EDUCATION_LIST: TimelineItem[] = [
   },
   {
     id: "edu-2",
-    organization: "SMKN MUHAMMADIYAH BLIGO",
+    organization: "SMK Muhammadiyah Bligo",
     role: "Teknik Komputer dan Jaringan",
     period: "2022 – 2025",
     location: "Vocational High School",
